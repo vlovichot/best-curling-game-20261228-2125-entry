@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button &amp; Brush — Curling</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>Button <em>&amp;</em> Brush</h1>
+        <p>Draw it. Take it out. Sweep it home.</p>
+      </div>
+    </div>
+    <section id="scoreboard" aria-label="Scoreboard">
+      <div class="team red-team">
+        <span class="dot red"></span>
+        <div><strong>You</strong><small id="redStones">6 stones</small></div>
+        <b id="redScore">0</b><span class="hammer" id="redHammer" title="Hammer — last stone">🔨</span>
+      </div>
+      <div class="end-box">
+        <span id="endLabel">END 1 / 4</span>
+        <small id="turnLabel">Your stone</small>
+      </div>
+      <div class="team gold-team">
+        <span class="hammer" id="goldHammer" title="Hammer — last stone">🔨</span>
+        <b id="goldScore">0</b>
+        <div class="right"><strong>Skip Aurora</strong><small id="goldStones">6 stones</small></div>
+        <span class="dot gold"></span>
+      </div>
+    </section>
+    <div class="top-actions">
+      <label>Difficulty
+        <select id="difficulty">
+          <option value="club">Club</option>
+          <option value="pro" selected>Pro</option>
+          <option value="skip">World Skip</option>
+        </select>
+      </label>
+      <button id="soundBtn" class="ghost" type="button">Sound on</button>
+      <button id="restartBtn" class="ghost" type="button">↻ New match</button>
+    </div>
+  </header>
+
+  <section id="rinkWrap">
+    <canvas id="rink" width="1248" height="560" aria-label="Curling sheet, seen from above"></canvas>
+    <div id="banner" class="hidden" role="status"></div>
+    <div id="shotCard">
+      <div class="shot-head"><span id="phaseLabel">Aim your stone</span><span id="shotClock">Stone 1 of 12</span></div>
+      <div class="meter-row"><span>Power</span><div class="meter"><i id="powerFill"></i><em id="powerMark"></em></div><b id="powerText">Draw</b></div>
+      <div class="meter-row"><span>Curl</span><div class="curl-meter"><i id="curlNeedle"></i></div><b id="curlText">Straight</b></div>
+      <p id="hint">Move the mouse to aim · wheel or W/S for weight · Q/E for curl · click or Space to deliver.</p>
+    </div>
+  </section>
+
+  <footer id="controls">
+    <div class="keys">
+      <span><kbd>Mouse</kbd> aim</span><span><kbd>Wheel / W S</kbd> weight</span>
+      <span><kbd>Q E</kbd> curl</span><span><kbd>Space</kbd> deliver</span>
+      <span class="sweep-key"><kbd>Hold mouse / S</kbd> sweep!</span>
+    </div>
+    <div class="buttons">
+      <button id="drawBtn" type="button">◎ Draw weight</button>
+      <button id="takeoutBtn" type="button">✦ Takeout weight</button>
+      <button id="sweepBtn" type="button" class="sweep">🧹 SWEEP</button>
+      <button id="throwBtn" type="button" class="primary">Deliver stone →</button>
+    </div>
+  </footer>
+  <p id="rules">Four ends · six stones each · closest stone scores, and every stone beating the opponent's best counts too.
+  The team that does not score takes the hammer. Sweeping makes your stone run farther and straighter.</p>
+</main>
+<script src="physics.js"></script>
+<script src="ai.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
