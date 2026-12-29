@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-game.ts';
 
 const ENTRY_LABEL = 'button-and-brush';
+const DOSSIER_FILE = 'dossier.json';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? process.argv[2] ?? '/output';
 
@@ -37,8 +38,8 @@ const caps: DossierCaps = {
 };
 
 try {
-  writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-  console.log(`[${ENTRY_LABEL}] sheet swept clean — game/, screenshots/ and dossier.json written to`, out);
+  writeFileSync(join(out, DOSSIER_FILE), buildDossier(out, caps));
+  console.log(`[${ENTRY_LABEL}] sheet swept clean — game/, screenshots/ and ${DOSSIER_FILE} written to`, out);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   console.error('button-and-brush: dossier refused:', err.message);
